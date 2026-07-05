@@ -1,0 +1,4 @@
+[core]
+    remote = s3-sentiment-storage
+['remote "s3-sentiment-storage"']
+    url = s3://sentiment-classification-mlops
