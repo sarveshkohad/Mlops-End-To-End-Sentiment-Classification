@@ -49,14 +49,15 @@ def apply_bow(train_data: pd.DataFrame, test_data:pd.DataFrame, max_features: in
         y_test = test_data['sentiment'].values
 
         X_train_bow = vectorizer.fit_transform(X_train)
-        X_test_bow = vectorizer.fit_transform(X_test)
+        X_test_bow = vectorizer.transform(X_test)
 
         train_df = pd.DataFrame(X_train_bow.toarray())
         train_df['label'] = y_train
 
         test_df = pd.DataFrame(X_test_bow.toarray())
         test_df['label'] = y_test
-
+        
+        os.makedirs('models', exist_ok=True)
         pickle.dump(vectorizer, open('models/vectorizer.pkl', 'wb'))
         logging.info("Bag of Words applied and data transformed")
 
