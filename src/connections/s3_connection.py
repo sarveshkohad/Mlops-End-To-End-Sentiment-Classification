@@ -5,7 +5,7 @@ from src.logger import logging
 from io import StringIO
 
 class s3_operations:
-    def __init__(self, bucket_name, aws_access_key, aws_secret_key, region_name = "us-east-1"):
+    def __init__(self, bucket_name, aws_access_key, aws_secret_key, region_name):
         """
         Initialize the s3 operations class with AWS credentials and s3 bucket
         """

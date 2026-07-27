@@ -81,8 +81,9 @@ def main():
         bucket_name = os.getenv("S3_BUCKET_NAME")
         aws_access_key = os.getenv("AWS_ACCESS_KEY_ID")
         aws_secret_key = os.getenv("AWS_SECRET_ACCESS_KEY")
+        region_name = os.getenv('AWS_REGION')
 
-        s3 = s3_connection.s3_operations(bucket_name, aws_access_key, aws_secret_key)
+        s3 = s3_connection.s3_operations(bucket_name, aws_access_key, aws_secret_key, region_name)
         df = s3.fetch_file_from_s3("IMDB.csv")
 
         final_df = preprocess_data(df)
