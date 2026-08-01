@@ -33,7 +33,7 @@ def promote_model():
         client.transition_model_version_stage(
             model_name,
             version=version.version,
-            stage='Archieved'
+            stage='Archived'
         )
 
     client.transition_model_version_stage(
