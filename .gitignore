@@ -225,3 +225,5 @@ data/raw
 data/interim
 data/processed
 data/external
+eksctl.zip
+eksctl_new.zip
